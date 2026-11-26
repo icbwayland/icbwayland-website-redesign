@@ -639,3 +639,25 @@ longest possible times.
 **Spelling:** Taymour chose "Khutba". The bar label and "Friday khutbas" on the
 Calendar page changed, and the portal field now reads "Khutba Begins". The data
 key stays `khutbah`, since renaming it would break the portal's saved content.
+
+## Event links — 26 November 2026
+
+Homepage and Calendar events can now have an optional link, like Youth events'
+sign-up link. Two new optional fields per event in the Main portal: **Link**
+(`linkUrl`) and **Button Text** (`linkLabel`, "Learn more" when blank, since a
+homepage event might need Register, RSVP or Donate rather than Youth's fixed
+"Sign up"). The button sits under the details and opens in a new tab.
+`eventLink()` in `content.js` adds `https://` to a bare address such as
+`tinyurl.com/...` (which `_escAttr` would otherwise turn into a dead `#`),
+turns a bare email into `mailto:`, and shows no button for anything else.
+Tested with all five kinds on the homepage, Calendar and a phone.
+
+**Fixed along the way:** on phones the Thanksgiving event's text ran 42px past
+the card's edge on the live site. A long web address typed into the details
+could not wrap, and the card's `1fr` text column grew to fit it. The column is
+now `minmax(0, 1fr)` and `.event-card__meta` wraps anywhere. Checked on every
+page with event cards at 360, 393, 768 and 1280px, with and without a link.
+
+### Open
+- The live Thanksgiving event still has its registration link typed into the
+  details. Admins can now move it into the Link field.
