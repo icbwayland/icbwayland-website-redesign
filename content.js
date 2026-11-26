@@ -189,6 +189,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // --- Events (homepage & calendar) ---------------------------------------
+  // An event can carry an optional link (linkUrl) shown as a button, with its
+  // own wording (linkLabel, "Learn more" if blank). Admins often paste
+  // "tinyurl.com/..." without https://, which _escAttr would turn into a dead
+  // "#", so a bare address gets https:// and a bare email gets mailto:. Anything
+  // that still isn't a web or email link shows no button at all.
+  function eventLink(ev) {
+    let url = String(ev.linkUrl ?? "").trim();
+    if (!url) return "";
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+      if (/^[^\s@/]+@[^\s@]+\.[^\s@]+$/.test(url)) url = "mailto:" + url;
+      else if (/^[^\s]+\.[^\s]+$/.test(url)) url = "https://" + url.replace(/^\/+/, "");
+    }
+    const href = _escAttr(url);
+    if (href === "#") return "";
+    const label = String(ev.linkLabel ?? "").trim() || "Learn more";
+    return `<a href="${href}" target="_blank" rel="noopener" class="btn btn--outline"
+              style="margin-top:.9rem;font-size:.82rem;">${_esc(label)}</a>`;
+  }
+
   const events = upcomingSorted(ICB.events);
   document.querySelectorAll("[data-events-container]").forEach(container => {
     if (!events.length) {
@@ -211,6 +230,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div class="event-card__tag">${_esc(ev.tag)}</div>
           <div class="event-card__title">${_esc(ev.title)}</div>
           <div class="event-card__meta">${_esc(ev.meta)}</div>
+          ${eventLink(ev)}
         </div>
       </div>
     `).join("");

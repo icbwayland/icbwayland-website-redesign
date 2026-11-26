@@ -571,7 +571,9 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 76px 1fr;
+  /* minmax(0, 1fr), not 1fr: a long web address in the details can't wrap,
+     and a plain 1fr column grew to fit it and ran past the card's edge on phones. */
+  grid-template-columns: 76px minmax(0, 1fr);
   grid-row: span 2;
   grid-template-rows: subgrid;
   /* A subgrid inherits the parent's gap, which would open the 1.5rem meant to
@@ -650,7 +652,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   margin-bottom: .4rem;
 }
 .event-card__title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; margin-bottom: .4rem; line-height: 1.25; letter-spacing: -.005em; color: var(--gray-900); text-wrap: balance; }
-.event-card__meta { font-size: .88rem; color: var(--gray-700); line-height: 1.5; }
+.event-card__meta { font-size: .88rem; color: var(--gray-700); line-height: 1.5; overflow-wrap: anywhere; }
 
 /* ---------- Quick links ---------- */
 .quicklinks {
