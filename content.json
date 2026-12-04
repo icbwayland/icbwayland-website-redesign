@@ -2,14 +2,14 @@
   "prayers": {
     "fajr": "6:00 AM",
     "zuhr": "1:30 PM",
-    "asr": "2:35 PM",
-    "maghrib": "4:20 PM",
+    "asr": "2:30 PM",
+    "maghrib": "4:15 PM",
     "isha": "8:00 PM",
     "jumuah": {
       "khutbah": "1:00 PM",
       "iqamah": "1:30 PM"
     },
-    "lastUpdated": "21 November 2026"
+    "lastUpdated": "04 December 2026"
   },
   "khateebs": [
     {
@@ -35,13 +35,24 @@
   ],
   "events": [
     {
-      "date": "2026-11-28",
+      "date": "2026-12-12",
       "featured": true,
       "tag": "",
-      "title": "Community Dinner on Thanksgiving Weekend",
-      "meta": "Saturday, November 28th, 2026 at ICB Wayland - Register at http://tinyurl.com/icbthanksgiving2027",
-      "image": "/images/events/2026-11-21-thanksgivingdinner.jpg",
-      "imageAlt": "Flyer for Thanksgiving Weekend Dinner"
+      "title": "ICB Golden Connections/ Special Gathering #2 for our Seniors - Saturday ",
+      "meta": "Saturday, Dec 12 from 11 am - 1 pm",
+      "image": "/images/events/2026-12-04-seniors-event-2.jpg",
+      "imageAlt": "Flyer for Seniors Event #2"
+    },
+    {
+      "date": "2026-12-06",
+      "featured": false,
+      "tag": "",
+      "title": "ICB Ethnic Clothing Drive & Resale / Clothes ",
+      "meta": "Collection Dec 4, 6, 11, 13 From 12 - 2 pm Each Day",
+      "image": "/images/events/2026-12-04-clothing-drive.jpg",
+      "imageAlt": "",
+      "linkUrl": "",
+      "linkLabel": ""
     }
   ],
   "youthEvents": [
@@ -302,7 +313,7 @@
     "youtube": "https://youtube.com/c/ICBWayland"
   },
   "donateUrl": "https://www.paypal.com/donate?hosted_button_id=Z25J5QYZZSYSE",
-  "siteUpdated": "2026-11-28",
+  "siteUpdated": "2026-12-04",
   "youth": {
     "registrationTitle": "2026–2027 Registration",
     "registrationBody": "Sign up for the ICB Wayland Youth Group for this school year.",
