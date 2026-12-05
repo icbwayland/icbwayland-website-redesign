@@ -13,16 +13,12 @@
   },
   "khateebs": [
     {
-      "date": "2026-11-27",
-      "name": "Dr. Mohamad Lazzouni"
-    },
-    {
       "date": "2026-12-04",
       "name": "Imam Yusuf Eid"
     },
     {
       "date": "2026-12-11",
-      "name": "TBD"
+      "name": "Imam Deya Chouiki"
     },
     {
       "date": "2026-12-18",
@@ -313,7 +309,7 @@
     "youtube": "https://youtube.com/c/ICBWayland"
   },
   "donateUrl": "https://www.paypal.com/donate?hosted_button_id=Z25J5QYZZSYSE",
-  "siteUpdated": "2026-12-04",
+  "siteUpdated": "2026-12-05",
   "youth": {
     "registrationTitle": "2026–2027 Registration",
     "registrationBody": "Sign up for the ICB Wayland Youth Group for this school year.",
