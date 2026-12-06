@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261126a" />
+  <link rel="stylesheet" href="/styles.css?v=20261206c" />
   <meta name="description" content="Sponsor the six Saturday and Sunday community iftars at ICB Wayland in Ramadan 2027: a $250 contribution from each sponsor." />
   <link rel="icon" type="image/jpeg" href="/images/icb-logo.jpg" />
   <meta property="og:title" content="Iftar Sponsorship — ICB Wayland" />
@@ -30,6 +30,7 @@
       <ul class="nav__links">
         <li><a href="/" class="nav__link">Home</a></li>
         <li><a href="/about/" class="nav__link">About</a></li>
+        <li data-fundraiser-nav><a href="/fundraiser/" class="nav__link">Fundraiser</a></li>
         <li><a href="/services/" class="nav__link">Services</a></li>
         <li><a href="/prayers/" class="nav__link">Prayers</a></li>
         <li><a href="/school/" class="nav__link">School</a></li>
@@ -45,6 +46,7 @@
     <div class="nav__mobile" id="mobileMenu">
       <a href="/" class="nav__link">Home</a>
       <a href="/about/" class="nav__link">About</a>
+      <a href="/fundraiser/" class="nav__link" data-fundraiser-nav>Fundraiser</a>
       <a href="/services/" class="nav__link">Services</a>
       <a href="/prayers/" class="nav__link">Prayers</a>
       <a href="/school/" class="nav__link">School</a>
@@ -74,10 +76,10 @@
     <div class="container">
       <!-- Wording is from ICB's IT manager (November 2026), word for word, except
            "by clicking on the donation button" now reads "with the donation button". -->
-      <div class="iftar-card" data-iftar-when="on">
-        <div class="iftar-card__grid">
-          <div class="iftar-card__ask">
-            <dl class="iftar-card__stats">
+      <div class="ask-card" data-iftar-when="on">
+        <div class="ask-card__grid">
+          <div class="ask-card__ask">
+            <dl class="ask-card__stats">
               <div><dt>Community iftars</dt><dd>6</dd></div>
               <div><dt>Per sponsor</dt><dd>$250</dd></div>
             </dl>
@@ -85,9 +87,9 @@
             <p>You can make your donation for the ICB Community Iftars with the donation button below.</p>
             <a href="https://www.paypal.com/donate?hosted_button_id=N88BMVVHP8BBW" target="_blank" rel="noopener" class="btn btn--gold">Donate</a>
           </div>
-          <div class="iftar-card__notes">
-            <p class="iftar-card__close">Let's come together as a community to make these six Ramadan evenings full of barakah, connection, and joy!</p>
-            <blockquote class="iftar-card__verse">
+          <div class="ask-card__notes">
+            <p class="ask-card__close">Let's come together as a community to make these six Ramadan evenings full of barakah, connection, and joy!</p>
+            <blockquote class="ask-card__verse">
               <p>Whatever good you give is for yourselves, and you do not give except seeking the pleasure of Allah.</p>
               <cite>Surah Al-Baqarah 2:272</cite>
             </blockquote>
@@ -157,7 +159,7 @@
       </div>
     </div>
   </footer>
-  <script src="/content.js?v=20261126a"></script>
+  <script src="/content.js?v=20261206b"></script>
   <script src="/app.js?v=20261108b"></script>
 </body>
 </html>

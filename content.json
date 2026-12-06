@@ -542,5 +542,33 @@
         "description": "This committee works on reducing our negative impact on the environment and moving towards becoming a zero-carbon congregation. Our multi-faceted approach includes waste reduction and improving the energy efficiency of our building."
       }
     ]
+  },
+  "fundraiser": {
+    "visible": true,
+    "title": "Annual Fundraising Banquet",
+    "date": "2027-04-03",
+    "time": "6:00–9:00 PM",
+    "location": "",
+    "speaker": "Imam Suhaib Webb",
+    "speakerUrl": "",
+    "topic": "",
+    "tickets": [
+      {
+        "name": "Adult ticket",
+        "note": "",
+        "price": "100",
+        "earlyPrice": "75",
+        "regularFrom": "2027-03-15"
+      },
+      {
+        "name": "Children’s program with babysitting",
+        "note": "Ages 5 to 12",
+        "price": "20",
+        "earlyPrice": "",
+        "regularFrom": ""
+      }
+    ],
+    "email": "fundraiser@icbwayland.org",
+    "paypalItemId": "7BUQNRRV9VYFG"
   }
 }

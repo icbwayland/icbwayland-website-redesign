@@ -661,3 +661,55 @@ page with event cards at 360, 393, 768 and 1280px, with and without a link.
 ### Open
 - The live Thanksgiving event still has its registration link typed into the
   details. Admins can now move it into the Link field.
+
+## Fundraiser page — 6 December 2026
+
+ICB's IT manager sent the old site's Annual Fundraising Banquet page (Saturday,
+April 3, 2027, 6:00–9:00 PM, keynote by Imam Suhaib Webb) and the PayPal cart
+code for tickets. Taymour wasn't sure which section it belonged under, so it got
+its own address, **/fundraiser/**, a **Fundraiser tab next to About** in the top
+menu (his call), and a banner at the top of Support Us. The address stays the
+same wherever it is linked from.
+
+**Page:** the ask card (renamed from `.iftar-card` to `.ask-card`, shared with
+Iftar Sponsorship; pixel-identical there). Green side: keynote, topic, a ticket
+price list, and the old page's five buying steps. White side: PayPal's form and
+cart. PayPal draws its form into the page (light DOM, styled by ID selectors),
+so `.paypal-form` rules restyle it with `!important`, matched on ID prefixes so
+a new PayPal button still gets them. PayPal's form also sells donations of $100
+to $1,000; those options live in PayPal. If the form hasn't appeared after 8
+seconds (blocked, PayPal down, wrong item ID) the page says so and gives the
+fundraiser email.
+
+**Portal (Main → Fundraiser), all of it editable:** an on/off switch (menu tab,
+banner and page; off, the page says no fundraising event is scheduled), event
+name, date, time, optional location, keynote speaker and optional link, optional
+topic ("Topic to be announced" when blank), a list of tickets, the contact email,
+and the PayPal item ID. Stored as `fundraiser` in content.json, owned by the main
+scope. A ticket with an **early bird price and a "regular price starts" date**
+shows the early price until that date and the regular price from then on, with
+nobody editing anything on the day. What buyers pay is still set in PayPal.
+The Support banner also hides itself the day after the event date.
+
+**How it's wired:** `renderFundraiser()` and `startFundraiserForm()` in
+`content.js` run first, before the rest of the page's rendering. PayPal's
+`cart.js` is loaded by `content.js` (not a static tag) so the item ID can come
+from the portal; the merchant ID stays in the page (`data-paypal-merchant`). If
+content.json fails to load, the form still starts from the page's own IDs.
+Sitemap includes /fundraiser/ only while the switch is on.
+
+Also: the menu links sit a little closer together between 1081 and 1219px so ten
+items fit beside the logo, and the portal's date boxes (Khateebs, Events and the
+new ones) now share the text-box style instead of the browser default.
+
+Tested: eleven content scenarios (today, March 14 and 15, banquet day, the day
+after, switched off, every field changed, no speaker or tickets, content.json
+failing, a wrong PayPal ID), menu fit at 1081 to 1440px, phones at 360 to 393px.
+The portal section was checked in a throwaway local copy with no GitHub access.
+
+### Open
+- **Location** isn't on the old page; admins can add it in the portal.
+- **Imam Suhaib Webb's link** on the old page went somewhere unknown; the field is there.
+- **March 15:** the page switches to $100 by itself, but PayPal's price and its
+  "Early Bird" option label must be changed in PayPal by the IT manager.
+- **Human test:** add a ticket, open the cart, confirm PayPal shows it, close without paying.

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261126a" />
+  <link rel="stylesheet" href="/styles.css?v=20261206c" />
   <meta name="description" content="Support ICB Wayland through donations, Zakat, membership, and the college merit scholarship." />
   <link rel="icon" type="image/jpeg" href="/images/icb-logo.jpg" />
   <meta property="og:title" content="Support Us — ICB Wayland" />
@@ -36,6 +36,7 @@
       <ul class="nav__links">
         <li><a href="/" class="nav__link">Home</a></li>
         <li><a href="/about/" class="nav__link">About</a></li>
+        <li data-fundraiser-nav><a href="/fundraiser/" class="nav__link">Fundraiser</a></li>
         <li><a href="/services/" class="nav__link">Services</a></li>
         <li><a href="/prayers/" class="nav__link">Prayers</a></li>
         <li><a href="/school/" class="nav__link">School</a></li>
@@ -51,6 +52,7 @@
     <div class="nav__mobile" id="mobileMenu">
       <a href="/" class="nav__link">Home</a>
       <a href="/about/" class="nav__link">About</a>
+      <a href="/fundraiser/" class="nav__link" data-fundraiser-nav>Fundraiser</a>
       <a href="/services/" class="nav__link">Services</a>
       <a href="/prayers/" class="nav__link">Prayers</a>
       <a href="/school/" class="nav__link">School</a>
@@ -71,6 +73,18 @@
 
   <section class="section">
     <div class="container">
+      <!-- Fundraiser banner, filled in from content.json ("fundraiser"). It shows
+           only while the Main portal's switch is on, and hides itself the day
+           after the event date, so it never advertises a past event. -->
+      <a href="/fundraiser/" class="feature-strip" data-fundraiser-banner>
+        <span class="feature-strip__text">
+          <span class="feature-strip__eyebrow"><span class="nowrap" data-fr="date">Saturday, April 3, 2027</span><span data-fr-wrap="time"> &middot; <span class="nowrap" data-fr="time">6:00&ndash;9:00 PM</span></span></span>
+          <span class="feature-strip__title" data-fr="title">Annual Fundraising Banquet</span>
+          <span class="feature-strip__meta" data-fr-wrap="speaker">Keynote speech by <span data-fr="speaker-name">Imam Suhaib Webb</span>.</span>
+        </span>
+        <span class="btn btn--gold feature-strip__btn">Tickets &amp; donations <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      </a>
+
       <div style="max-width:720px;margin-inline:auto;text-align:center;margin-bottom:2.5rem;">
         <p style="font-family:var(--font-serif);font-style:italic;color:var(--green-800);font-size:1.1rem;line-height:1.8;margin-bottom:.5rem;">
           &ldquo;The mosques of Allah shall be visited and maintained by such as believe in Allah and the Last Day, establish regular prayers, and practice regular charity, and fear none (at all) except Allah. It is they who are expected to be on true guidance.&rdquo;
@@ -175,7 +189,7 @@
       </div>
     </div>
   </footer>
-  <script src="/content.js?v=20261126a"></script>
+  <script src="/content.js?v=20261206b"></script>
   <script src="/app.js?v=20261108b"></script>
 </body>
 </html>

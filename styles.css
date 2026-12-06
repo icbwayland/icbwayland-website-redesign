@@ -1047,11 +1047,11 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
 .info-card__title { font-size: 1.28rem; line-height: 1.25; margin-bottom: .55rem; color: var(--gray-900); }
 .info-card__body { font-size: .97rem; color: var(--gray-700); line-height: 1.75; }
 
-/* ---------- Iftar sponsorship (Prayers page) ----------
+/* ---------- Ask card (Iftar Sponsorship, Fundraising Banquet) ----------
    One wide card: the ask on the brand green under the homepage hero's lattice,
    the notes on white beside it. The card is its own size container, so it only
    splits into two columns when the card itself is wide enough, wherever it sits. */
-.iftar-card {
+.ask-card {
   container-type: inline-size;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1060,17 +1060,18 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   box-shadow: var(--shadow-md);
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
-.iftar-card__grid { display: grid; height: 100%; }
+.ask-card__grid { display: grid; height: 100%; }
 @container (min-width: 760px) {
-  .iftar-card__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .ask-card__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
-.iftar-card__ask {
+.ask-card__ask {
   position: relative;
   padding: 2.25rem 2.25rem 2.5rem;
   background: linear-gradient(150deg, var(--green-900) 0%, var(--green-800) 55%, var(--green-700) 100%);
   color: var(--white);
 }
-.iftar-card__ask::before {
+.ask-card__ask::before,
+.feature-strip::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1079,9 +1080,9 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   background-size: 60px 60px;
   pointer-events: none;
 }
-.iftar-card__ask > * { position: relative; }
-.iftar-card__ask > :first-child { margin-top: 0; }
-.iftar-card__eyebrow {
+.ask-card__ask > * { position: relative; }
+.ask-card__ask > :first-child { margin-top: 0; }
+.ask-card__eyebrow {
   font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 500;
@@ -1090,7 +1091,7 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   color: var(--gold-400) !important;
   margin-bottom: .7rem;
 }
-.iftar-card__title {
+.ask-card__title {
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 2.6vw, 2.05rem);
   font-weight: 500;
@@ -1099,40 +1100,40 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   color: var(--white);
   margin-bottom: 1rem;
 }
-.iftar-card__ask p { color: rgba(255,255,255,.84); max-width: 54ch; margin-bottom: .9rem; }
-.iftar-card__stats {
+.ask-card__ask p { color: rgba(255,255,255,.84); max-width: 54ch; margin-bottom: .9rem; }
+.ask-card__stats {
   display: flex;
   margin: 1.4rem 0;
   border-block: 1px solid rgba(255,255,255,.16);
 }
-.iftar-card__stats > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .35rem; padding: 1rem 0; }
-.iftar-card__stats > div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,.16); }
-.iftar-card__stats dd {
+.ask-card__stats > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .35rem; padding: 1rem 0; }
+.ask-card__stats > div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,.16); }
+.ask-card__stats dd {
   font-family: var(--font-serif);
   font-size: 2.6rem;
   font-weight: 500;
   line-height: 1;
   color: var(--gold-400);
 }
-.iftar-card__stats dt {
+.ask-card__stats dt {
   font-family: var(--font-mono);
   font-size: .68rem;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: rgba(255,255,255,.72);
 }
-.iftar-card__ask .btn { margin-top: .6rem; padding-inline: 2.75rem; }
-.iftar-card__notes { padding: 2.25rem; }
-.iftar-card__close { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.4; color: var(--gray-900); }
-.iftar-card__verse { margin-top: 1.25rem; }
-.iftar-card__verse p {
+.ask-card__ask .btn { margin-top: .6rem; padding-inline: 2.75rem; }
+.ask-card__notes { padding: 2.25rem; }
+.ask-card__close { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.4; color: var(--gray-900); }
+.ask-card__verse { margin-top: 1.25rem; }
+.ask-card__verse p {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.08rem;
   line-height: 1.6;
   color: var(--green-800);
 }
-.iftar-card__verse cite {
+.ask-card__verse cite {
   display: block;
   margin-top: .5rem;
   font-family: var(--font-mono);
@@ -1142,7 +1143,7 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   text-transform: uppercase;
   color: var(--gold-600);
 }
-.iftar-card__notes h4 {
+.ask-card__notes h4 {
   margin: 1.75rem 0 .9rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--gray-100);
@@ -1153,9 +1154,9 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   text-transform: uppercase;
   color: var(--gold-600);
 }
-.iftar-card__notes ul { list-style: none; display: grid; gap: .75rem; }
-.iftar-card__notes li { position: relative; padding-left: 1.1rem; font-size: .95rem; line-height: 1.65; color: var(--gray-700); }
-.iftar-card__notes li::before {
+.ask-card__notes ul { list-style: none; display: grid; gap: .75rem; }
+.ask-card__notes li { position: relative; padding-left: 1.1rem; font-size: .95rem; line-height: 1.65; color: var(--gray-700); }
+.ask-card__notes li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1165,12 +1166,218 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
   border-radius: 50%;
   background: var(--gold-500);
 }
-.iftar-card__notes a { color: var(--green-700); font-weight: 600; overflow-wrap: anywhere; }
+.ask-card__notes a { color: var(--green-700); font-weight: 600; overflow-wrap: anywhere; }
 @container (max-width: 520px) {
-  .iftar-card__ask, .iftar-card__notes { padding: 1.75rem 1.4rem; }
-  .iftar-card__stats dd { font-size: 2.2rem; }
-  .iftar-card__ask .btn { width: 100%; }
+  .ask-card__ask, .ask-card__notes { padding: 1.75rem 1.4rem; }
+  .ask-card__stats dd { font-size: 2.2rem; }
+  .ask-card__ask .btn { width: 100%; }
 }
+
+/* ---------- Feature strip (Support page banquet banner) ----------
+   A whole-card link on the ask card's green, for one timely thing. */
+.feature-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 3rem;
+  padding: 1.85rem 2.25rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--green-900) 0%, var(--green-800) 55%, var(--green-700) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.feature-strip > * { position: relative; }
+.feature-strip:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.feature-strip:hover .btn--gold { background: var(--gold-400); }
+.feature-strip:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+.feature-strip__text { display: grid; gap: .4rem; }
+.feature-strip__eyebrow {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+.feature-strip__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.feature-strip__meta { font-size: .97rem; color: rgba(255,255,255,.8); }
+.feature-strip__btn { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .feature-strip { flex-direction: column; align-items: stretch; padding: 1.6rem 1.4rem; }
+}
+
+/* ---------- Fundraising Banquet (ask card, ticket form) ----------
+   The green side carries the prices and how to buy; the white side holds
+   PayPal's ticket form and cart. */
+.ask-card__eyebrow--section { margin-top: 2.1rem; }
+.ticket-list { list-style: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.16); }
+.ticket-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+.ticket-list strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--white);
+}
+.ticket-list span { display: block; margin-top: .25rem; font-size: .88rem; line-height: 1.5; color: rgba(255,255,255,.72); }
+.ticket-list b {
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--gold-400);
+}
+.ask-card__ask strong { color: var(--white); }
+.ask-card__title a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: .18em; transition: text-decoration-color var(--transition); }
+.ask-card__title a:hover { text-decoration-color: var(--gold-400); }
+.page-hero__sub.page-hero__place { margin-top: .35rem; }
+.ask-card__steps { list-style: none; counter-reset: step; display: grid; gap: .5rem; margin-top: 1.1rem; }
+.ask-card__steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: rgba(255,255,255,.84);
+}
+.ask-card__steps li::before {
+  content: counter(step, decimal-leading-zero);
+  padding-top: .22em;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  color: var(--gold-400);
+}
+
+.ask-card__notes--form { display: flex; flex-direction: column; }
+.tickets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+.tickets-head__label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+.tickets-contact {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gray-100);
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--gray-600);
+}
+.tickets-contact a, .paypal-form__fallback a { color: var(--green-700); font-weight: 600; overflow-wrap: anywhere; }
+.paypal-form { margin-bottom: 1.75rem; }
+.paypal-form__fallback { font-size: .95rem; line-height: 1.6; color: var(--gray-700); }
+
+/* PayPal draws its form into the page from its own HTML, styled by ID
+   selectors (#paypal-form-fields-container-<button id> ...) that a class
+   selector cannot outrank, hence !important here. Matching on the start of the
+   ID keeps this working if ICB swaps in a new PayPal button. If PayPal changes
+   its markup these rules simply stop matching and PayPal's own look returns. */
+.paypal-form [id^="paypal-form-fields-container-"][id$="-wrapper"] { margin: 0 !important; }
+.paypal-form [id^="form-container-"] { max-width: none !important; }
+.paypal-form .item-header {
+  align-items: baseline !important;
+  margin-bottom: 1.4rem !important;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--gray-900);
+}
+.paypal-form .item-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--gold-600);
+  white-space: nowrap;
+}
+.paypal-form .input-label {
+  margin-bottom: .4rem !important;
+  font-family: var(--font-mono);
+  font-size: .7rem !important;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.paypal-form .selectContainer select {
+  min-height: 3.1rem !important;
+  margin-bottom: 1.1rem !important;
+  border: 1px solid var(--gray-300) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--white);
+  color: var(--gray-900);
+  font-family: var(--font-sans);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.paypal-form .selectContainer select:hover { border-color: var(--gray-500) !important; }
+.paypal-form .selectContainer select:focus-visible {
+  outline: none;
+  border-color: var(--green-700) !important;
+  box-shadow: 0 0 0 3px var(--green-100);
+}
+.paypal-form .selectContainer::after { top: 1.05rem !important; border-color: transparent transparent var(--gray-600) var(--gray-600) !important; }
+.paypal-form .addToCartButtonContainer {
+  height: auto !important;
+  min-height: 48px;
+  margin-top: .4rem;
+  border-radius: var(--radius-full) !important;
+  background-color: var(--gold-500) !important;
+  color: var(--green-900) !important;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600 !important;
+  transition: background-color var(--transition);
+}
+.paypal-form .addToCartButtonContainer:hover:enabled { background-color: var(--gold-400) !important; filter: none !important; }
+.paypal-form .addToCartButtonContainer:active:enabled { background-color: var(--gold-600) !important; }
+.paypal-form .addToCartButtonContainer:focus-visible { outline: 2px solid var(--green-700); outline-offset: 3px; }
+/* PayPal's View Cart button: the site's outline pill rather than PayPal yellow,
+   so the one gold button on the card stays Add to Cart. */
+paypal-cart-button .viewCartButtonContainer {
+  min-height: 44px;
+  padding: .55rem 1.25rem;
+  border: 1.5px solid var(--green-800);
+  background-color: transparent;
+  color: var(--green-800);
+  font-family: var(--font-sans);
+  transition: background-color var(--transition), color var(--transition);
+}
+paypal-cart-button .viewCartButtonContainer:hover:enabled { background-color: var(--green-800); color: var(--white); filter: none; }
+paypal-cart-button .viewCartButtonContainer:active:enabled { background-color: var(--green-900); color: var(--white); }
+paypal-cart-button .viewCartButtonContainer:focus-visible { outline: 2px solid var(--green-700); outline-offset: 3px; }
+paypal-cart-button .viewCartButtonContainer svg path { fill: currentColor; }
 
 /* ---------- Portal buttons (school quick-links grid) ---------- */
 .portal-grid {
@@ -1588,6 +1795,13 @@ a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
 }
 /* Just above 1080px the one-row bar is about 50px too wide, so the spacing
    tightens there until there is room again. */
+/* Ten menu items (Fundraiser joined in December 2026) only just fit beside
+   the logo above the 1080px switch to the menu button, so the links sit a
+   little closer together until there is room. */
+@media (min-width: 1081px) and (max-width: 1219px) {
+  .nav__link { padding-inline: .5rem; }
+  .nav__links { gap: .1rem; }
+}
 @media (min-width: 1081px) and (max-width: 1159px) {
   .prayer-bar__inner { gap: 1.25rem; }
   .prayer-bar__times { gap: 1.1rem; }

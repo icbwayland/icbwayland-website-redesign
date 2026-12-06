@@ -53,6 +53,7 @@ DEFAULT_PRIORITY = "0.6"
 SWITCHED_PAGES = {
     "/ramadan/": ("ramadan", "visible"),
     "/prayers/iftar-sponsorship/": ("ramadan", "showIftarSponsorship"),
+    "/fundraiser/": ("fundraiser", "visible"),
 }
 
 

@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ICB = await res.json();
   } catch (err) {
     console.warn("ICB content.json could not be loaded.", err);
+    startFundraiserForm(null);
     return;
   }
 
@@ -85,6 +86,107 @@ document.addEventListener("DOMContentLoaded", async () => {
         <p>${_esc(message)}</p>
         ${extraHTML || ""}
       </div>`;
+  }
+
+  // --- Fundraiser (its page, its top-menu tab, the Support page banner) ----
+  // One switch in the Main portal shows or hides all three; the banner also
+  // hides itself the day after the event. Runs first so a problem elsewhere on
+  // a page can never stop the ticket form from starting.
+  renderFundraiser(ICB.fundraiser);
+  startFundraiserForm(ICB.fundraiser);
+
+  function renderFundraiser(fr) {
+    const on = fr ? Boolean(fr.visible) : true;   // no data yet: the page's own HTML stands
+    document.querySelectorAll("[data-fundraiser-when]").forEach(el => {
+      el.style.display = (el.dataset.fundraiserWhen === "on") === on ? "" : "none";
+    });
+    document.querySelectorAll("[data-fundraiser-nav]").forEach(el => { el.style.display = on ? "" : "none"; });
+    const eventDay = fr ? parseDate(fr.date) : null;
+    document.querySelectorAll("[data-fundraiser-banner]").forEach(el => {
+      el.style.display = on && (!eventDay || eventDay >= today) ? "" : "none";
+    });
+    if (!fr) return;
+
+    const setAll = (key, text) => document.querySelectorAll(`[data-fr="${key}"]`).forEach(el => { el.textContent = text; });
+    const showAll = (key, show) => document.querySelectorAll(`[data-fr-wrap="${key}"]`).forEach(el => { el.style.display = show ? "" : "none"; });
+    const text = v => String(v ?? "").trim();
+
+    const title = text(fr.title) || "Fundraiser";
+    setAll("title", title);
+    if (on && document.documentElement.hasAttribute("data-fundraiser-page")) document.title = `${title} — ICB Wayland`;
+    setAll("date", eventDay
+      ? eventDay.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+      : "Date to be announced");
+    setAll("time", text(fr.time));
+    showAll("time", Boolean(text(fr.time)));
+    document.querySelectorAll('[data-fr="location"]').forEach(el => {
+      el.textContent = text(fr.location);
+      el.style.display = text(fr.location) ? "" : "none";
+    });
+
+    const speaker = text(fr.speaker);
+    showAll("speaker", Boolean(speaker));
+    setAll("speaker-name", speaker);
+    const speakerHref = cleanLink(fr.speakerUrl);
+    document.querySelectorAll('[data-fr="speaker"]').forEach(el => {
+      el.innerHTML = speakerHref
+        ? `<a href="${speakerHref}" target="_blank" rel="noopener">${_esc(speaker)}</a>`
+        : _esc(speaker);
+    });
+    setAll("topic", text(fr.topic) ? `Topic: ${text(fr.topic)}` : "Topic to be announced.");
+
+    // Tickets. A ticket with an early bird price and a "regular price from"
+    // date shows the early price until that day, then the regular one, with
+    // no one having to edit anything on the day.
+    const list = document.querySelector('[data-fr="tickets"]');
+    if (list && Array.isArray(fr.tickets)) {
+      const money = v => { const s = text(v).replace(/^\$\s*/, ""); return s ? "$" + s : ""; };
+      const tickets = fr.tickets.filter(t => t && (text(t.name) || money(t.price) || money(t.earlyPrice)));
+      list.style.display = tickets.length ? "" : "none";
+      list.innerHTML = tickets.map(t => {
+        const price = money(t.price), early = money(t.earlyPrice), from = parseDate(t.regularFrom);
+        const useEarly = Boolean(early) && (!from || today < from);
+        const shown = useEarly ? early : (price || early);
+        const lines = [];
+        if (useEarly) lines.push(from && price
+          ? `Early bird price. Changes to ${price} on ${from.toLocaleDateString("en-US", { month: "long", day: "numeric" })}.`
+          : "Early bird price.");
+        if (text(t.note)) lines.push(text(t.note));
+        return `<li><div><strong>${_esc(text(t.name))}</strong>${lines.map(l => `<span>${_esc(l)}</span>`).join("")}</div>`
+          + (shown ? `<b>${_esc(shown)}</b>` : "") + `</li>`;
+      }).join("");
+    }
+
+    const email = text(fr.email);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.querySelectorAll('a[data-fr="email"]').forEach(a => { a.href = "mailto:" + email; a.textContent = email; });
+    }
+  }
+
+  // PayPal's cart script is loaded here rather than in the page, so the item
+  // ID can come from the portal. cart.js reads the merchant ID from its own
+  // <script> tag, which works for a script added like this too.
+  function startFundraiserForm(fr) {
+    const form = document.querySelector("paypal-add-to-cart-button");
+    const holder = document.querySelector("[data-paypal-merchant]");
+    if (!form || !holder) return;
+    if (fr && !fr.visible) return;   // switched off: the form is hidden anyway
+    const itemId = String((fr && fr.paypalItemId) || form.dataset.id || "").replace(/[^A-Za-z0-9]/g, "");
+    form.setAttribute("data-id", itemId);
+    const script = document.createElement("script");
+    script.src = "https://www.paypalobjects.com/ncp/cart/cart.js";
+    script.setAttribute("data-merchant-id", holder.dataset.paypalMerchant);
+    script.onload = () => {
+      window.cartPaypal.Cart({ id: "pp-view-cart" });
+      if (itemId) window.cartPaypal.AddToCart({ id: itemId });
+    };
+    document.body.appendChild(script);
+    // If PayPal is blocked (a content blocker, PayPal down, a wrong item ID)
+    // the form stays empty, so after a while say so instead of leaving a gap.
+    setTimeout(() => {
+      const fallback = document.querySelector("[data-paypal-fallback]");
+      if (fallback && !form.querySelector("select")) fallback.hidden = false;
+    }, 8000);
   }
 
   // --- Prayer times -------------------------------------------------------
@@ -194,15 +296,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   // "tinyurl.com/..." without https://, which _escAttr would turn into a dead
   // "#", so a bare address gets https:// and a bare email gets mailto:. Anything
   // that still isn't a web or email link shows no button at all.
-  function eventLink(ev) {
-    let url = String(ev.linkUrl ?? "").trim();
+  function cleanLink(raw) {
+    let url = String(raw ?? "").trim();
     if (!url) return "";
     if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) {
       if (/^[^\s@/]+@[^\s@]+\.[^\s@]+$/.test(url)) url = "mailto:" + url;
       else if (/^[^\s]+\.[^\s]+$/.test(url)) url = "https://" + url.replace(/^\/+/, "");
     }
     const href = _escAttr(url);
-    if (href === "#") return "";
+    return href === "#" ? "" : href;
+  }
+  function eventLink(ev) {
+    const href = cleanLink(ev.linkUrl);
+    if (!href) return "";
     const label = String(ev.linkLabel ?? "").trim() || "Learn more";
     return `<a href="${href}" target="_blank" rel="noopener" class="btn btn--outline"
               style="margin-top:.9rem;font-size:.82rem;">${_esc(label)}</a>`;
