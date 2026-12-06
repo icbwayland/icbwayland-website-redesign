@@ -95,6 +95,15 @@
       "signupUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe17Iupyf3A6NMd63tD2jrpatmjiedTMfU24-j26PAk6GCPCg/viewform",
       "image": "/images/events/2026-11-18-halaqah-11-20.jpg",
       "imageAlt": ""
+    },
+    {
+      "date": "2026-12-19",
+      "title": "College Talk!",
+      "tag": "",
+      "meta": "Listen to a talk about college and Islam by Harvard Graduate Hamzah Henshaw",
+      "signupUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfTGowKspAtFaDpSurk5XGKnrfuVCr4Gf1-BQyMYsD1c-mTnw/viewform?usp=dialog",
+      "image": "/images/events/2026-12-06-1219-college-event.jpg",
+      "imageAlt": ""
     }
   ],
   "announcement": {
@@ -309,7 +318,7 @@
     "youtube": "https://youtube.com/c/ICBWayland"
   },
   "donateUrl": "https://www.paypal.com/donate?hosted_button_id=Z25J5QYZZSYSE",
-  "siteUpdated": "2026-12-05",
+  "siteUpdated": "2026-12-06",
   "youth": {
     "registrationTitle": "2026–2027 Registration",
     "registrationBody": "Sign up for the ICB Wayland Youth Group for this school year.",
